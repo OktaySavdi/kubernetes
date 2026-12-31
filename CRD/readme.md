@@ -1,13 +1,20 @@
 # Kubernetes CRD example
 
 ```yaml
-apiVersion: apiextensions.k8s.io/v1beta1
+apiVersion: apiextensions.k8s.io/v1
 kind: CustomResourceDefinition
 metadata:
   name: appconfigs.stable.example.com
 spec:
   group: stable.example.com
-  version: v1
+  versions:
+  - name: v1
+    served: true
+    storage: true
+    schema:
+      openAPIV3Schema:
+        type: object
+        x-kubernetes-preserve-unknown-fields: true
   scope: Namespaced
   names:
     plural: appconfigs

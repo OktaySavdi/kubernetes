@@ -23,7 +23,7 @@ spec:
 ---
 #Only login label pod will be able to access the Mongodb port
 kind: NetworkPolicy
-apiVersion: extensions/v1beta1
+apiVersion: networking.k8s.io/v1
 metadata:
   name: allow-27107 
 spec:

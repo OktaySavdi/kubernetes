@@ -16,7 +16,7 @@ kubectl edit -n kube-system deployments.apps metrics-server
 - --kubelet-use-node-status-port
 - --authorization-always-allow-paths=/livez,/readyz
 - --kubelet-insecure-tls
-image: k8s.gcr.io/metrics-server/metrics-server:v0.4.1
+image: registry.k8s.io/metrics-server/metrics-server:v0.4.1
 ```
  Make sure metric-server pod is running
 ```ruby

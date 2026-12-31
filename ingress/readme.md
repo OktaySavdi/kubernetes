@@ -1,7 +1,7 @@
 # Kubernetes ingress example
 
 ```yaml
-apiVersion: extensions/v1beta1
+apiVersion: networking.k8s.io/v1
 kind: Ingress
 metadata:
   name: kiali-ingress
@@ -11,12 +11,15 @@ spec:
     http:
       paths:
       - path: /
+        pathType: Prefix
         backend:
-          serviceName: kiali
-          servicePort: 20001
+          service:
+            name: kiali
+            port:
+              number: 20001
 
 ---
-apiVersion: extensions/v1beta1
+apiVersion: networking.k8s.io/v1
 kind: Ingress
 metadata:
   name: host-switch
@@ -25,18 +28,26 @@ spec:
     - host: red.com
       http:
         paths:
-          - backend:
-              serviceName: red
-              servicePort: 80
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: red
+                port:
+                  number: 80
     - host: green.com
       http:
         paths:
-          - backend:
-              serviceName: green
-              servicePort: 80
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: green
+                port:
+                  number: 80
 
 ---
-apiVersion: extensions/v1beta1
+apiVersion: networking.k8s.io/v1
 kind: Ingress
 metadata:
   name: url-switch
@@ -45,16 +56,22 @@ spec:
     - http:
         paths:
           - path: /blue
+            pathType: Prefix
             backend:
-              serviceName: blue
-              servicePort: 80
+              service:
+                name: blue
+                port:
+                  number: 80
           - path: /red
+            pathType: Prefix
             backend:
-              serviceName: red
-              servicePort: 80
+              service:
+                name: red
+                port:
+                  number: 80
 
 ---
-apiVersion: extensions/v1beta1
+apiVersion: networking.k8s.io/v1
 kind: Ingress
 metadata:
   name: test-ingress
@@ -65,13 +82,16 @@ spec:
     - http:
         paths:
           - path: /pay
+            pathType: Prefix
             backend:
-              serviceName: pay-service
-              servicePort: 8282
+              service:
+                name: pay-service
+                port:
+                  number: 8282
 
 ---
 ---
-apiVersion: extensions/v1beta1
+apiVersion: networking.k8s.io/v1
 kind: Ingress
 metadata:
   name: kibana
@@ -87,8 +107,11 @@ spec:
     http:
       paths:
       - path: /
+        pathType: Prefix
         backend:
-          serviceName: kibana-kb-http
-          servicePort: 5601
+          service:
+            name: kibana-kb-http
+            port:
+              number: 5601
 
 ```

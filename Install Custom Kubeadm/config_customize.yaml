@@ -18,7 +18,7 @@ kind: ClusterConfiguration
 clusterName: savdi-cluster.local
 dns:
   type: CoreDNS
-  imageRepository: k8s.gcr.io
+  imageRepository: registry.k8s.io
 etcd:
   local:
     dataDir: /var/lib/etcd
@@ -28,7 +28,7 @@ networking:
   podSubnet: "10.233.64.0/18"
 kubernetesVersion: v1.22.4
 controlPlaneEndpoint: 192.168.1.45:6443
-imageRepository: k8s.gcr.io
+imageRepository: registry.k8s.io
 apiServer:
   extraArgs:
     default-not-ready-toleration-seconds: "300"
@@ -47,7 +47,7 @@ apiServer:
     enable-aggregator-routing: "False"
     storage-backend: etcd3
     allow-privileged: "true"
-    enable-admission-plugins: PodSecurityPolicy,NodeRestriction
+    enable-admission-plugins: NodeRestriction
     encryption-provider-config: /etc/kubernetes/secret/secrets_encryption.yaml
     audit-policy-file: /etc/kubernetes/audit-policy/apiserver-audit-policy.yaml
     audit-log-path: "/var/log/audit/kube-apiserver-audit.log"

@@ -18,7 +18,7 @@ kind: ClusterConfiguration
 clusterName: savdi.local
 dns:
   type: CoreDNS
-  imageRepository: k8s.gcr.io
+  imageRepository: registry.k8s.io
 etcd:
   local:
     dataDir: /var/lib/etcd
@@ -28,7 +28,7 @@ networking:
   podSubnet: "10.233.64.0/18"
 kubernetesVersion: v1.23.0
 controlPlaneEndpoint: 192.168.1.45:6443
-imageRepository: k8s.gcr.io
+imageRepository: registry.k8s.io
 apiServer:
   extraArgs:
     anonymous-auth: "True"

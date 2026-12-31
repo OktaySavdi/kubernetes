@@ -28,7 +28,7 @@ etcd:
       keyFile: /etc/ssl/etcd/ssl/node-k8s-master1-key.pem
 dns:
   type: CoreDNS
-  imageRepository: k8s.gcr.io
+  imageRepository: registry.k8s.io
   imageTag: v1.8.0
 networking:
   dnsDomain: savdi-cluster.local
@@ -37,7 +37,7 @@ networking:
 kubernetesVersion: v1.22.2
 controlPlaneEndpoint: 10.10.10.15:6443
 certificatesDir: /etc/kubernetes/ssl
-imageRepository: k8s.gcr.io
+imageRepository: registry.k8s.io
 apiServer:
   extraArgs:
     default-not-ready-toleration-seconds: "300"
@@ -46,7 +46,7 @@ apiServer:
     authorization-mode: Node,RBAC
     bind-address: 0.0.0.0
     insecure-port: "0"
-    enable-admission-plugins: PodSecurityPolicy
+    enable-admission-plugins: NodeRestriction
     apiserver-count: "3"
     endpoint-reconciler-type: lease
     service-node-port-range: 30000-32767

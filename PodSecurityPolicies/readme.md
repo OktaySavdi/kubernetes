@@ -1,3 +1,11 @@
+> **Deprecated:** PodSecurityPolicy was removed in Kubernetes 1.25, so the steps below only work on older clusters.
+> On current clusters use [Pod Security Admission](https://kubernetes.io/docs/concepts/security/pod-security-admission/) instead, for example:
+>
+> ```
+> kubectl label namespace my-namespace pod-security.kubernetes.io/enforce=restricted
+> ```
+>
+> For finer-grained rules use a policy engine such as Kyverno or OPA Gatekeeper.
 
 ### Enable the Use of PodSecurityPolicies in the Cluster
 
